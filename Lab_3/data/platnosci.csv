@@ -1,0 +1,13 @@
+caseId,group,scenario,amountMinor,currency
+P01,standard,normal,1500,PLN
+P02,standard,normal,3000,PLN
+P03,standard,normal,5000,EUR
+P04,standard,normal,5500,EUR
+P05,limit,normal,10000,PLN
+P06,limit,normal,10001,PLN
+P07,limit,normal,5001,EUR
+P08,limit,normal,1000,USD
+P09,retry,transient_once,1000,PLN
+P10,retry,transient_once,8000,PLN
+P11,retry,transient_once,2000,EUR
+P12,retry,transient_once,5000,EUR
