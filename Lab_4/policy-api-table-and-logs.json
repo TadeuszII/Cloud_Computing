@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TabelaZlecen",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:eu-north-1:<ACCOUNT_ID>:table/tadeusz-cc-requests"
+    },
+    {
+      "Sid": "GrupaLogow",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:eu-north-1:<ACCOUNT_ID>:log-group:/aws/lambda/tadeusz-cc-api:*"
+    },
+    {
+      "Sid": "StrumienieLogow",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:eu-north-1:<ACCOUNT_ID>:log-group:/aws/lambda/tadeusz-cc-api:log-stream:*"
+    }
+  ]
+}

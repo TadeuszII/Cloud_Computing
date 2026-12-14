@@ -1,0 +1,108 @@
+### 1. Poprawny POST
+$ curl -i -X POST https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests -H Content-Type: application/json -d {"requestId":"e419ec33-a0d1-402b-ab7a-0d87885f3ed2","scenario":"normal","payload":{"amountMinor":10000,"currency":"PLN"}}
+HTTP/2 201 
+date: Mon, 14 Dec 2026 21:11:25 GMT
+content-type: application/json
+content-length: 93
+location: /requests/e419ec33-a0d1-402b-ab7a-0d87885f3ed2
+apigw-requestid: IZM7rijsgi0EJBw=
+
+{"requestId": "e419ec33-a0d1-402b-ab7a-0d87885f3ed2", "status": "DRAFT", "apiVersion": "1.0"}
+
+### 1b. GET po POST
+$ curl -i https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests/e419ec33-a0d1-402b-ab7a-0d87885f3ed2
+HTTP/2 200 
+date: Mon, 14 Dec 2026 21:11:26 GMT
+content-type: application/json
+content-length: 93
+apigw-requestid: IZM7wjlvAi0EJRw=
+
+{"requestId": "e419ec33-a0d1-402b-ab7a-0d87885f3ed2", "status": "DRAFT", "apiVersion": "1.0"}
+
+### 2. Powtórka POST
+$ curl -i -X POST https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests -H Content-Type: application/json -d {"payload":{"currency":"PLN","amountMinor":10000},"scenario":"normal","requestId":"e419ec33-a0d1-402b-ab7a-0d87885f3ed2"}
+HTTP/2 200 
+date: Mon, 14 Dec 2026 21:11:26 GMT
+content-type: application/json
+content-length: 93
+location: /requests/e419ec33-a0d1-402b-ab7a-0d87885f3ed2
+apigw-requestid: IZM7xhOuAi0EJEQ=
+
+{"requestId": "e419ec33-a0d1-402b-ab7a-0d87885f3ed2", "status": "DRAFT", "apiVersion": "1.0"}
+
+### 3. Konflikt
+$ curl -i -X POST https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests -H Content-Type: application/json -d {"requestId":"e419ec33-a0d1-402b-ab7a-0d87885f3ed2","scenario":"normal","payload":{"amountMinor":10001,"currency":"PLN"}}
+HTTP/2 409 
+date: Mon, 14 Dec 2026 21:11:26 GMT
+content-type: application/json
+content-length: 107
+apigw-requestid: IZM7yiqBgi0EJgg=
+
+{"error": "CONFLICT", "message": "to samo requestId z innymi danymi; zapisany szkic nie został zmieniony"}
+
+### 4a. Zły JSON
+$ curl -i -X POST https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests -H Content-Type: application/json -d {"requestId": 
+HTTP/2 400 
+date: Mon, 14 Dec 2026 21:11:26 GMT
+content-type: application/json
+content-length: 83
+apigw-requestid: IZM7zik5Ai0EJBw=
+
+{"error": "INVALID_JSON", "message": "ciało żądania nie jest poprawnym JSON-em"}
+
+### 4b. Zła waluta
+$ curl -i -X POST https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests -H Content-Type: application/json -d {"requestId":"59c13d57-8a35-4ec8-8675-9aa602fc1391","scenario":"normal","payload":{"amountMinor":500,"currency":"pln"}}
+HTTP/2 400 
+date: Mon, 14 Dec 2026 21:11:26 GMT
+content-type: application/json
+content-length: 83
+apigw-requestid: IZM70iqOgi0EJgg=
+
+{"error": "INVALID_REQUEST", "message": "currency musi mieć 3 wielkie litery A-Z"}
+
+### 4c. GET odrzuconego ID
+$ curl -i https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests/59c13d57-8a35-4ec8-8675-9aa602fc1391
+HTTP/2 404 
+date: Mon, 14 Dec 2026 21:11:26 GMT
+content-type: application/json
+content-length: 68
+apigw-requestid: IZM70icEAi0EJ5g=
+
+{"error": "NOT_FOUND", "message": "nie ma zlecenia o tym requestId"}
+
+### 5. GET nieistniejącego
+$ curl -i https://pkeozn2w78.execute-api.eu-north-1.amazonaws.com/requests/a2a3cece-22f1-49ba-b496-b8f22bd82f15
+HTTP/2 404 
+date: Mon, 14 Dec 2026 21:11:28 GMT
+content-type: application/json
+content-length: 68
+apigw-requestid: IZM8NiuvAi0EJgg=
+
+{"error": "NOT_FOUND", "message": "nie ma zlecenia o tym requestId"}
+
+{
+    "Item": {
+        "scenario": {
+            "S": "normal"
+        },
+        "payload": {
+            "M": {
+                "amountMinor": {
+                    "N": "10000"
+                },
+                "currency": {
+                    "S": "PLN"
+                }
+            }
+        },
+        "createdAt": {
+            "S": "2026-12-14T21:11:25.445075+00:00"
+        },
+        "status": {
+            "S": "DRAFT"
+        },
+        "requestId": {
+            "S": "e419ec33-a0d1-402b-ab7a-0d87885f3ed2"
+        }
+    }
+}
